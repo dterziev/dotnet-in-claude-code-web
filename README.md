@@ -100,15 +100,7 @@ A lightweight Python proxy that:
 
 ### Verifying the Setup
 
-After the SessionStart hook runs, you should see:
-```
-.NET SDK version 10.0.103 installed successfully at /root/.dotnet/dotnet
-NuGet configuration updated at /root/.nuget/NuGet/NuGet.Config
-Starting NuGet proxy forwarder on localhost:8888...
-Proxy forwarder started successfully
-```
-
-Check the installation:
+Check the installation by askinc Claude Code to run:
 ```bash
 dotnet --info
 ```
@@ -175,19 +167,6 @@ pgrep -f nuget-proxy-forwarder.py
 If not running, start it manually:
 ```bash
 python3 .claude/hooks/nuget-proxy-forwarder.py &
-```
-
-### .NET not in PATH
-
-Source the environment file:
-```bash
-source "$CLAUDE_ENV_FILE"
-```
-
-Or manually add to PATH:
-```bash
-export DOTNET_ROOT="$HOME/.dotnet"
-export PATH="$PATH:$HOME/.dotnet"
 ```
 
 ### Hook doesn't run automatically
